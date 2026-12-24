@@ -1,0 +1,112 @@
+CrawlSpace Community License
+Version 1.0
+
+Copyright (c) 2026 Eric Teninty. All rights reserved except as granted below.
+
+This is a free-use, source-available license. It is not an open source license.
+
+
+1. Scope and effective date
+
+This license applies to CrawlSpace: Point Mongo Homebrew (the "Software"), a module for the CrawlSpace system: all of its source code,
+built files, styles, language files and other material, including everything first written for earlier versions, as
+distributed by Eric Teninty (the "Licensor") from version 0.1.0 onward. It is the only license of the whole
+Software; there are no earlier versions.
+
+Fonts, libraries and other third-party material included in the Software keep their own licenses (see section 9).
+
+
+2. What you may do
+
+Free of charge, and as long as you follow this license, you may:
+
+  a. Personal and community use. Download, install and use the Software in Foundry Virtual Tabletop to play, run and
+     prepare games, alone or with others.
+
+  b. Paid games. Use the Software to run games you are paid for, such as paid sessions, commissions or streams, as a
+     Game Master or a player. The Software stays free to the players: you may charge for your time and your game, but
+     not for the Software itself, or for access to it.
+
+  c. Personal modifications. Change the Software for your own use, and for the games you run.
+
+  d. Community contributions. Propose changes to the Licensor through the official repository, for example as issues
+     or pull requests (see section 5).
+
+  e. Linking and sharing access. Point others to the official release, manifest or repository, so that they can get
+     the Software from the Licensor.
+
+
+3. What you may not do
+
+Unless you have the Licensor's written permission, you may not:
+
+  a. Redistribute. Copy, host, mirror, upload or otherwise make the Software, or any substantial part of it, available
+     to others except through the Licensor's official channels. This includes bundling it in a module, world,
+     modpack, installer or download of your own.
+
+  b. Use it commercially. Incorporate the Software, or any part of it, into a product or service that is sold,
+     licensed, rented, offered by subscription, or that otherwise brings in revenue. This includes paid modules,
+     systems, apps, virtual tabletop services and hosted game servers that offer the Software as part of what is paid
+     for.
+
+  c. Sell or distribute modified versions. Sell, license or give away a modified version of the Software, or a work
+     based on it, whether or not you charge for it, except as a contribution under section 5.
+
+  d. Remove notices. Remove or change the copyright, license or attribution notices in the Software.
+
+  e. Misrepresent. Present the Software, or a modified version of it, as your own work, or as endorsed by the
+     Licensor when it is not.
+
+Forking or viewing the repository on the platform that hosts it, as that platform's own terms of service allow, is
+not a breach of section 3, but it grants no further rights: anything a fork contains stays under this license.
+
+
+4. Commercial licensing
+
+Any use that section 3 prohibits, including commercial use, needs a separate written agreement with the Licensor.
+Contact the Licensor through the official repository to ask. The Licensor may agree, set terms, or refuse.
+
+
+5. Contributions
+
+When you submit a contribution (code, text, art, data or anything else) to the official repository, you confirm that
+you have the right to submit it, and you grant the Licensor a perpetual, worldwide, non-exclusive, royalty-free,
+irrevocable license to use, change, distribute and sublicense it as part of the Software, under this license or any
+other license the Licensor chooses, including a commercial one. You keep the copyright in your contribution.
+
+
+6. Game content and trademarks
+
+This license covers the Licensor's own work only. The Point Mongo entries the Software
+shows are not part of it: each belongs to its author, who shared it through Point Mongo (pointmongo.com). It grants no rights in any book, setting, game system, name,
+trademark or other material owned by others, including any published game the Software is made to support. It grants
+no right to use the Licensor's names or logos, except to say truthfully where the Software comes from.
+
+
+7. Termination
+
+If you break this license, your rights under it end automatically. If you stop the breach and fix what you can within
+30 days of learning of it, your rights are restored, unless the Licensor has already told you in writing that they
+are ended. Ending your rights does not end the rights of people who got the Software from the Licensor.
+
+
+8. No warranty and no liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE LICENSOR
+OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+9. Third-party material
+
+Some parts of the Software belong to others and come under their own licenses, which this license does not change:
+
+  - Libraries, fonts, images and other material credited in the Software or its README, under the terms their
+    authors gave.
+
+
+10. Changes to this license
+
+The Licensor may publish new versions of this license for future versions of the Software. A version of the Software
+stays under the license it was released with.

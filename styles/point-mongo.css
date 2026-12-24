@@ -1,0 +1,16 @@
+.point-mongo-footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border-top: 1px solid var(--color-border, #8886);
+  font-size: var(--font-size-12, 0.75rem);
+}
+.point-mongo-footer strong { user-select: text; }
+.point-mongo-footer em { flex-basis: 100%; opacity: 0.85; }
+/* The footer already says it; the line in the text is for copies in games without this module. */
+.point-mongo-credited .point-mongo-credit:not(.ProseMirror *) { display: none; }

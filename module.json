@@ -1,0 +1,16 @@
+{
+  "id": "crawlspace-point-mongo",
+  "title": "CrawlSpace: Point Mongo Homebrew",
+  "description": "Community homebrew from the Point Mongo codex (pointmongo.com) as CrawlSpace compendiums. Free; every entry credits its creator and links back to the original.",
+  "version": "0.2.0",
+  "url": "https://github.com/mythaell/CrawlSpace-Point-Mongo",
+  "license": "https://github.com/mythaell/CrawlSpace-Point-Mongo/blob/main/LICENSE",
+  "authors": [{ "name": "Eric Teninty" }],
+  "compatibility": { "minimum": "14", "verified": "14" },
+  "relationships": {
+    "systems": [{ "id": "crawlspace", "type": "system", "compatibility": { "minimum": "0.9.9.56" } }]
+  },
+  "esmodules": ["dist/point-mongo.mjs"],
+  "styles": ["styles/point-mongo.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }]
+}

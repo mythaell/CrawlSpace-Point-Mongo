@@ -1,0 +1,35 @@
+{
+  "CRAWLSPACE_POINT_MONGO": {
+    "Folder": "Point Mongo Homebrew",
+    "Packs": {
+      "mobs": "Point Mongo: Mobs & Bosses",
+      "npcs": "Point Mongo: NPCs",
+      "companions": "Point Mongo: Pets & Mounts",
+      "abilities": "Point Mongo: Skills & Spells",
+      "builds": "Point Mongo: Races & Classes",
+      "gear": "Point Mongo: Gear & Loot",
+      "gm": "Point Mongo: Achievements, Boxes & Traps",
+      "effects": "Point Mongo: Buffs & Debuffs",
+      "tables": "Point Mongo: Roll Tables",
+      "codex": "Point Mongo: Codex"
+    },
+    "Credit": "Credit:",
+    "ViewOriginal": "View on Point Mongo",
+    "Menu": {
+      "Name": "Point Mongo compendiums",
+      "Label": "Update Now",
+      "Hint": "Check for new, changed and removed entries. This also happens by itself when the world opens. Copies already in your game are never changed."
+    },
+    "Catalog": {
+      "Name": "Catalog address",
+      "Hint": "Where the entries are read from. Leave this as it is unless you host your own catalog."
+    },
+    "Updating": "Updating the Point Mongo compendiums…",
+    "Updated": "Point Mongo compendiums updated: {added} new, {changed} changed, {removed} removed.",
+    "Current": "The Point Mongo compendiums are up to date.",
+    "Failed": "The Point Mongo compendiums couldn't be updated: {reason}",
+    "OnlyActiveGM": "Another GM is connected and keeps the Point Mongo compendiums up to date.",
+    "Unreachable": "the catalog couldn't be read ({status})",
+    "Incomplete": "some entries of {pack} weren't accepted"
+  }
+}
