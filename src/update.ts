@@ -1,4 +1,3 @@
-/** Brings this world's Point Mongo compendiums in line with the published catalog. */
 import { checkCatalog, planPack, type Catalog, type CatalogHead } from './catalog.ts'
 import { MODULE } from './credit.ts'
 import { PACKS, PACK_KEYS, packName, type PackKey } from './packs.ts'
@@ -49,8 +48,6 @@ async function apply(catalog: Catalog): Promise<UpdateResult> {
     const Document = pack.documentClass
     await pack.configure({ locked: false })
     try {
-      // A changed entry is put in afresh under the same id: links keep working, and nothing of the old text stays. Its
-      // hash tells what's done, so an update that is cut short carries on from there the next time.
       await inBatches([...plan.remove, ...plan.replace.map((entry) => entry.doc._id)], (ids) => Document.deleteDocuments(ids, { pack: pack.collection }))
       await inBatches([...plan.create, ...plan.replace], async (entries) => {
         const made = await Document.createDocuments(entries.map((entry) => entry.doc), { pack: pack.collection, keepId: true, keepEmbeddedIds: true })
@@ -64,7 +61,6 @@ async function apply(catalog: Catalog): Promise<UpdateResult> {
     const gone = new Set(plan.remove)
     for (const entry of held) if (gone.has(entry._id) && entry.id) removed.add(entry.id)
   }
-  // An entry that only moved to another compendium was changed, not removed and added.
   for (const id of [...added]) {
     if (!removed.has(id)) continue
     added.delete(id)
@@ -74,7 +70,6 @@ async function apply(catalog: Catalog): Promise<UpdateResult> {
   return { added: added.size, changed: total.changed, removed: removed.size }
 }
 
-/** Whether every compendium is there with what the last update put in it (one may have been deleted by hand). */
 const intact = (sizes: Record<string, number>) => Object.entries(sizes).every(([key, size]) => findPack(key as PackKey)?.index.size === size)
 
 let running: Promise<UpdateResult | null> | null = null

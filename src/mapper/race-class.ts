@@ -3,7 +3,6 @@ import { pointMongoText } from './text.ts'
 import { statAdjustment } from './stat-adjustment.ts'
 import { raceClassGrant } from '../../../CrawlSpace Foundry VTT/src/crawlspace-shared/shared/raceClassGrants.ts'
 
-/** Map explicit partner fields only. Unrecognized rules stay available for review. */
 export function pointMongoRaceClass(
   kind: 'race' | 'class',
   stats: Record<string, any>,
@@ -45,7 +44,6 @@ export function pointMongoRaceClass(
       if (!description) continue
       const adjustment = statAdjustment(description, key === 'detriments')
       if (adjustment) {
-        // Some authors repeat the same adjustment in the stat bag and benefits.
         if (
           !array(stats.statBonuses).some((value) => {
             const explicit = statAdjustment(string(value))

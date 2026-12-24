@@ -1,7 +1,3 @@
-/**
- * A Point Mongo entry → a CrawlSpace document with its credit. Runs in the sync tool. What the author wrote is kept as
- * written: nothing is made up for what's missing, it is marked instead.
- */
 import { convertRow, referenceTableHtml, toHtml } from '../../CrawlSpace Foundry VTT/src/import/convert.ts'
 import { abilityScoreModifier } from '../../CrawlSpace Foundry VTT/src/rules/core.ts'
 import { MODULE, creditLine, escapeHtml, pointMongoUrl, type Credit } from './credit.ts'
@@ -23,7 +19,6 @@ const DOCUMENT_PACKS: Record<string, PackKey> = { Item: 'gear', ActiveEffect: 'e
 const text = (value: unknown) => (typeof value === 'string' ? value : typeof value === 'number' ? String(value) : '')
 const list = (value: unknown): any[] => (Array.isArray(value) ? value : [])
 
-/** Fields each kind of sheet already shows, so its text doesn't repeat them. */
 const SHOWN: Record<string, string[]> = {
   skill: ['stat', 'skillCategory', 'cooldown', 'upgrades', 'damageType'],
   spell: ['stat', 'type', 'manaCost', 'range', 'duration', 'cooldown', 'upgrades', 'damageType'],
@@ -35,7 +30,6 @@ const SHOWN: Record<string, string[]> = {
   ActiveEffect: ['type', 'conditionType', 'effects', 'duration'],
 }
 
-/** Where gear is worn, from its slot, or from what it says it is when the slot is left out. '' = not worn. */
 function slotOf(entry: any) {
   const slot = text(entry.stats?.slot)
   if (/^(?:Head|Torso|Arms|Hands|Hands\/Holding|Legs|Feet|Accessory)$/.test(slot)) return slot
@@ -46,20 +40,17 @@ function slotOf(entry: any) {
   return ''
 }
 
-/** Whether the entry says for itself what it is, so its tags ("buff" on a spell) needn't decide it. */
 function forMapper(entry: any) {
   const known = { ...entry, tags: entry.kind ? [] : entry.tags }
   if (entry.kind !== 'gear') return known
   return { ...known, stats: { ...entry.stats, slot: slotOf(entry), ...(entry.category === 'magical-weapons' ? { itemType: 'Weapon' } : {}) } }
 }
 
-/** A grant that names one skill or spell. "One firearm skill of your choice" is the player's to pick, so it stays text. */
 const grants = (list: any[]) =>
   list
     .map((grant) => ({ ...grant, name: grant.name.replace(/^and\s+/i, '').replace(/(?::\s| - ).*$/s, '').replace(/\s*\((?:\d+\s*(?:pts?|points?)|see \w+)\)\.?$/i, '').replace(/\s+(?:skill|spell)\.?$/i, '') }))
     .filter((grant) => grant.ranks > 0 && !/^(?:to|in|one|any|an?|all|each|every)\s|\b(?:choice|choose|choosing|either|or)\b|[,;]/i.test(grant.name))
 
-/** A drawn list: one row each, equally likely, the way Point Mongo's own page draws from it. */
 function fillRows(data: Record<string, any>, rows: TableRow[]) {
   const sorted = [...rows].sort((a, b) => a.position - b.position)
   const described = sorted.some((row) => row.description)
@@ -72,10 +63,6 @@ function fillRows(data: Record<string, any>, rows: TableRow[]) {
   })
 }
 
-/**
- * Point Mongo leaves these blank unless the author chose a number, and says which formula a blank stands for: DR is the
- * floor, Evade 10 + DEX and Surprise 10 + INT (CrawlSpace's own mobs add the floor to those two). They're worked out here, as the system reads no stat names in them. Without the stat they stay blank.
- */
 function deriveStats(data: Record<string, any>, creature: Record<string, any>) {
   const set = (key: string, formula: string) => (Number.isFinite(creature[key]) ? String(creature[key]) : formula)
   const tenPlus = (stat: string) => (Number.isFinite(creature[stat]) ? String(10 + abilityScoreModifier(creature[stat])) : '')
@@ -93,7 +80,6 @@ export function convertEntry(entry: any, tableRows?: TableRow[]): ConvertedEntry
   let contentType: string = adapted.contentType
 
   if (entry.kind === 'creature' && ['deity', 'pet', 'mount', 'vehicle'].includes(contentType)) {
-    // These keep their stat block apart from the text; read it the way a mob's is.
     const creature = adaptPointMongoEntry({ ...entry, name: 'creature', category: 'mobs', tags: [], stats: null }).data
     Object.assign(data, creature, { tags: data.tags })
     if (contentType === 'deity') contentType = 'mob'
@@ -102,7 +88,6 @@ export function convertEntry(entry: any, tableRows?: TableRow[]): ConvertedEntry
   if (['skill', 'spell'].includes(contentType)) Object.assign(data, { damageFormula: entry.needsRestat ? '' : damageFormula(stats.baseDamage), notes: line(stats.limitations) })
   if (data.attacks) data.attacks = list(data.attacks).map((attack) => ({ ...attack, damage: damageFormula(attack.damage), notes: [attack.notes, attack.as ? `As ${text(attack.as)}.` : '', attack.damage && !damageFormula(attack.damage) ? line(attack.damage) : ''].filter(Boolean).join(' ') }))
   if (['pet', 'mount', 'vehicle'].includes(contentType)) {
-    // A pet starts out young. Its abilities come as plain lines.
     if (!data.size) data.size = text(stats.infantSize ?? stats.adultSize)
     data.abilities = list(data.abilities).map((ability) => (typeof ability === 'object' ? ability : { name: text(ability), description: '' }))
     if (stats.move !== undefined && !entry.creature) data.stats = { ...data.stats, move: text(stats.move) }
@@ -111,7 +96,6 @@ export function convertEntry(entry: any, tableRows?: TableRow[]): ConvertedEntry
   if (entry.kind === 'gear') {
     data.tags = list(entry.tags).map(text)
     if (contentType.startsWith('equipment_') && !slotOf(entry)) {
-      // Not worn: a book, a token, a brick.
       contentType = /consumable/i.test(text(stats.itemType)) ? 'consumable' : 'other'
       data.properties.itemType = contentType
     } else if (/\bshield\b/i.test(text(stats.itemType)) && data.properties.equipment) data.properties.equipment.isShield = true
@@ -119,11 +103,8 @@ export function convertEntry(entry: any, tableRows?: TableRow[]): ConvertedEntry
   if (contentType === 'reference_table' && tableRows?.length && !data.rows?.length && !data.tables?.length) fillRows(data, tableRows)
   const manyTables = contentType === 'reference_table' && data.tables?.length > 1
 
-  // Named as the source like a book is, so CrawlSpace can filter by it and won't let it be shared as someone's own.
   data.source = { book: 'Point Mongo' }
-  // The app's catalog numbers partner entries below zero too, so one is never taken for a private homebrew record.
   let converted = convertRow({ id: -adapted.entryId, content_type: contentType, name: adapted.name, data: { ...data, ...(manyTables ? { rollFormula: '' } : {}) } }, 'homebrew')
-  // A table whose rows aren't dice ranges has nothing to roll: it reads as a page.
   if (converted?.documentName === 'RollTable' && !converted.data.results?.length) converted = convertRow({ id: -adapted.entryId, content_type: contentType, name: adapted.name, data: { ...data, rollFormula: '' } }, 'homebrew')
   if (!converted) throw new Error(`no CrawlSpace type for "${contentType}"`)
   const { documentName } = converted
@@ -157,7 +138,6 @@ export function convertEntry(entry: any, tableRows?: TableRow[]): ConvertedEntry
   } else {
     const kind = doc.type && SHOWN[doc.type] ? doc.type : documentName
     const shown = [...(SHOWN[kind] ?? [])]
-    // Their own words for the damage stay in the text unless the sheet's roll says all of it.
     if (['skill', 'spell'].includes(doc.type)) {
       shown.push('limitations', 'aiFavor')
       if (damageFormula(stats.baseDamage) && !entry.needsRestat && damageFormula(stats.baseDamage) === text(stats.baseDamage).replace(/\s*mod\b|\s+/gi, '').toUpperCase().replace(/D(?=\d)/g, 'd')) shown.push('baseDamage')
@@ -191,10 +171,6 @@ export function convertEntry(entry: any, tableRows?: TableRow[]): ConvertedEntry
 const IMAGE = /\.(apng|avif|bmp|gif|jpe?g|png|svg|webp)$/i
 const PLAIN = /^icons\//
 
-/**
- * Point Mongo's picture for the entry, linked and never copied. Otherwise only Foundry's own icons, never other
- * CrawlSpace art. A token always gets the icon: Point Mongo's server doesn't let a map canvas load its pictures.
- */
 function setImage(doc: Record<string, any>, documentName: string, image: unknown) {
   if (documentName === 'JournalEntry') return
   const icon = PLAIN.test(doc.img ?? '') ? doc.img : 'icons/svg/mystery-man.svg'
@@ -204,7 +180,6 @@ function setImage(doc: Record<string, any>, documentName: string, image: unknown
   for (const effect of doc.effects ?? []) if (!PLAIN.test(effect.img ?? '')) effect.img = icon
 }
 
-/** A whole adventure: its areas as sections, with the way from one to the next. */
 function adventure(stats: Record<string, any>) {
   const areas = list(stats.areas)
   const names = new Map(areas.map((area) => [area?.id, text(area?.name)]))

@@ -1,4 +1,3 @@
-/** What the author wrote, as HTML for the entry's text: their own body, and the fields a sheet has no place for. */
 import { escapeHtml } from './credit.ts'
 import { pointMongoText } from './mapper/text.ts'
 
@@ -18,7 +17,6 @@ const SKIP = new Set(['id', 'format', 'version', 'createdAt', 'updatedAt', 'temp
 const NAMES: Record<string, string> = { dr: 'DR', rank20: 'Rank 20', level15: 'Level 15', baseDamage: 'Damage', itemType: 'Type', aiFavor: 'AI Favor', earthBased: 'From Earth', skillCategory: 'Category' }
 const label = (key: string) => NAMES[key] ?? key.replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/^./, (letter) => letter.toUpperCase())
 
-/** Any value as one line; '' when there is nothing in it. */
 export function line(value: any): string {
   if (typeof value === 'boolean') return value ? 'Yes' : ''
   if (Array.isArray(value)) return value.map(line).filter(Boolean).join('; ')
@@ -33,7 +31,6 @@ export function line(value: any): string {
   return BLANK.test(text) ? '' : text
 }
 
-/** The fields not shown elsewhere on the sheet, by name. */
 export function fieldList(fields: Record<string, any> | null | undefined, shown: string[] = []) {
   const rows = Object.entries(fields ?? {}).flatMap(([key, value]) => {
     if (shown.includes(key) || SKIP.has(key)) return []
@@ -47,7 +44,6 @@ export function fieldList(fields: Record<string, any> | null | undefined, shown:
   return rows.length ? `<ul>${rows.join('')}</ul>` : ''
 }
 
-/** Summary and body, without saying the same thing twice. */
 export function written(entry: any) {
   const summary = pointMongoText(entry.summary)
   const body = cleanHtml(entry.body)
@@ -55,7 +51,6 @@ export function written(entry: any) {
   return intro + (body && !/^<(?:p|ul|ol|dl|table|h\d|blockquote)>/.test(body) ? `<p>${body}</p>` : body)
 }
 
-/** The dice an author's damage text opens with ("1d6 + DEX Mod Piercing" → "1d6+DEX"), or '' when it isn't a roll. */
 export function damageFormula(value: unknown) {
   const text = pointMongoText(value).replace(/([\dF])\s*x\s*(\d)/g, '$1*$2')
   const match = text.match(/^\s*\d*d\d+(?:\s*[+-]\s*(?:\d+d\d+|(?:STR|INT|CON|DEX|CHA)\b(?:\s*mod\b)?|F\b(?:\s*\*\s*\d+)?|\d+))*/i)

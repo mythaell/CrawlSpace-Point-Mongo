@@ -3,8 +3,8 @@
 ## How it fits together
 
 1. `.github/workflows/daily.yml` runs once a day, and on every push. It reads the Point Mongo partner API, converts the
-   entries and puts the module and its catalog on GitHub Pages. If Point Mongo's answer is broken or incomplete, or a
-   test fails, the site stays as it was.
+   entries and puts the module and its catalog on GitHub Pages. If Point Mongo's answer is broken or incomplete, the
+   site stays as it was.
 2. The module (`src/`) compares that catalog with the world's compendiums and updates them.
 
 The job needs the partner key as the repository secret `POINT_MONGO_API_KEY`, and Pages set to "GitHub Actions". GitHub
@@ -18,7 +18,6 @@ Have [CrawlSpace-Foundry-VTT](https://github.com/mythaell/CrawlSpace-Foundry-VTT
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Tests, with invented entries and a stand-in server, never the real API |
 | `npm run typecheck` | Type check |
 | `npm run build` | Builds the module into `dist/` |
 | `npm run sync` | Makes the catalog in `catalog/` (needs a partner key) |

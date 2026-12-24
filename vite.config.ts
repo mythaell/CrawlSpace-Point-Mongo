@@ -1,7 +1,5 @@
 import { defineConfig } from 'vite'
 
-// Foundry loads one ES module from module.json. The converters run in the sync tool, not here,
-// so this stays small.
 export default defineConfig(({ mode }) => ({
   publicDir: false,
   build: {

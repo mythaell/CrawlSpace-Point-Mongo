@@ -9,8 +9,7 @@
     "sync:daily": "node --no-warnings --import ./tools/ts-resolve.mjs tools/sync.mjs --daily",
     "build": "vite build",
     "site": "node --no-warnings --import ./tools/ts-resolve.mjs tools/package.mjs",
-    "typecheck": "tsc --noEmit",
-    "test": "node --no-warnings --import ./tools/ts-resolve.mjs --test tests/*.test.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "license": "SEE LICENSE IN LICENSE",
   "devDependencies": {

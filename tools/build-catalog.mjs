@@ -1,4 +1,3 @@
-/** Point Mongo's entries → the catalog files. Everything is read each time, so what they removed is gone from ours. */
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -11,7 +10,6 @@ const sha = (text) => createHash('sha256').update(text).digest('hex').slice(0, 1
 
 export async function buildCatalog({ base, key, now = new Date(), log = () => {} }) {
   const listed = await readPages(base, 'entries', key)
-  // Read after the entries, so one withdrawn in between is left out too.
   const removed = new Set((await readPages(base, 'deletions', key)).map((entry) => entry?.entryId))
   const raw = listed.filter((entry) => !removed.has(entry?.id))
   if (!raw.length) throw new Error('Point Mongo returned no entries, so the catalog was left alone.')
@@ -21,7 +19,6 @@ export async function buildCatalog({ base, key, now = new Date(), log = () => {}
   for (const entry of raw) {
     try {
       let converted = convertEntry(entry)
-      // A roll table without rows: they're on its public page. A failure stops the sync rather than losing the rows.
       if (entry.category === 'roll-tables' && converted.pack === 'codex') {
         const rows = await readTableRows(base, entry.slug).catch((error) => {
           throw Object.assign(new Error(`Rows of "${entry.name}": ${error.message}`), { stop: true })

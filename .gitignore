@@ -7,5 +7,3 @@ catalog/
 # Foundry serves this folder over the web, so the partner key must never be kept in it (see README).
 .env*
 *.zip
-# Only for this computer: moves the first test installs to the public address.
-tools/local/

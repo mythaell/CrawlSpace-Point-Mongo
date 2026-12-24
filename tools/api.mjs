@@ -4,7 +4,6 @@
  */
 export const POINT_MONGO = 'https://pointmongo.com'
 
-/** The site to read from: Point Mongo, or a mock on this computer for the tests. */
 export function apiBase(value) {
   if (!value) return POINT_MONGO
   const url = new URL(value)
@@ -13,7 +12,6 @@ export function apiBase(value) {
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-/** The longest a "try again later" is waited out; beyond it the sync stops, to run again another time. */
 const LONGEST_WAIT = 60
 
 async function getJson(url, headers, retries = 2) {
@@ -30,7 +28,6 @@ async function getJson(url, headers, retries = 2) {
   }
 }
 
-/** Every page of a listing. The totals must hold still and add up. */
 export async function readPages(base, path, key) {
   const items = []
   let first
@@ -50,7 +47,6 @@ export async function readPages(base, path, key) {
   return items
 }
 
-/** A roll table's rows, which the partner API leaves out: its public page reads them from here, without a key. */
 export async function readTableRows(base, slug) {
   const rows = []
   for (let total = Infinity; rows.length < total; ) {

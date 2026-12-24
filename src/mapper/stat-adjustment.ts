@@ -11,7 +11,6 @@ const statNames: Record<string, string> = {
   charisma: 'cha',
 }
 
-/** Only explicit numeric stat rules; build point annotations are not part of the amount. */
 export function statAdjustment(text: string, penalty = false) {
   const clean = text
     .replace(/−/g, '-')

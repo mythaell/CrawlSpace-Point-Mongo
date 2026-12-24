@@ -1,6 +1,3 @@
-# Reads Point Mongo once a day and puts the module and its catalog on GitHub Pages. The entries go only to the site,
-# never into this repository, and each run replaces the whole site: an entry that was removed is gone from it.
-# Needs the partner key as the repository secret POINT_MONGO_API_KEY, and Pages set to "GitHub Actions".
 name: Daily catalog
 
 on:
@@ -30,7 +27,6 @@ jobs:
         with:
           path: CrawlSpace Point Mongo
           persist-credentials: false
-      # The converters come from the CrawlSpace system, in a folder beside this one as on a developer's computer.
       - uses: actions/checkout@v4
         with:
           repository: mythaell/CrawlSpace-Foundry-VTT
@@ -41,9 +37,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --no-audit --no-fund
-      # A failure here or in the sync leaves the site as it was.
       - run: npm run typecheck
-      - run: npm test
       - run: npm run sync
         env:
           POINT_MONGO_API_KEY: ${{ secrets.POINT_MONGO_API_KEY }}

@@ -1,4 +1,3 @@
-/** Makes site/, what GitHub Pages serves: the module (without entries), the catalog it reads, and a page saying so. */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'

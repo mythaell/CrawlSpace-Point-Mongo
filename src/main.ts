@@ -1,4 +1,3 @@
-/** Entry point: the settings, the credit on sheets, and keeping the compendiums current. */
 import { MODULE, SITE } from './credit.ts'
 import { registerCreditView } from './credit-view.ts'
 import { update } from './update.ts'
@@ -6,7 +5,6 @@ import { update } from './update.ts'
 const SIX_HOURS = 6 * 3_600_000
 const t = (key: string, data: Record<string, unknown> = {}) => game.i18n.format(`CRAWLSPACE_POINT_MONGO.${key}`, data)
 
-/** Look for changes. Asked for by hand, it also says when there are none. */
 async function refresh({ byHand = false } = {}) {
   if (game.user !== game.users.activeGM) return byHand ? void ui.notifications.warn(t('OnlyActiveGM')) : undefined
   const working = byHand || !game.settings.get(MODULE, 'state').version ? ui.notifications.info(t('Updating'), { permanent: true }) : null
@@ -22,7 +20,6 @@ async function refresh({ byHand = false } = {}) {
   }
 }
 
-/** Foundry opens a settings menu by making one of these and rendering it. */
 class RefreshMenu extends foundry.applications.api.ApplicationV2 {
   async render() {
     await refresh({ byHand: true })
@@ -40,6 +37,5 @@ Hooks.once('init', () => {
 
 Hooks.once('ready', () => {
   void refresh()
-  // A world left open for days still keeps up.
   setInterval(() => void refresh(), SIX_HOURS)
 })

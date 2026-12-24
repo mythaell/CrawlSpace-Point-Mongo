@@ -41,7 +41,6 @@ if (!process.argv.includes('--daily')) {
     process.exitCode = 1
   })
 } else {
-  // Looked at hourly, so a failed sync is tried again an hour later and a sleeping computer catches up.
   for (;;) {
     if (!(age() < 24 * HOUR)) await sync().catch((error) => console.error(`${new Date().toISOString()} ${error.message}`))
     await new Promise((resolve) => setTimeout(resolve, HOUR))

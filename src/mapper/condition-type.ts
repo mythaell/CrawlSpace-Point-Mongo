@@ -1,6 +1,5 @@
 export type ConditionType = 'buff' | 'debuff'
 
-/** Catalog rows and older imports used statusType instead of conditionType. */
 export function conditionType(data: Record<string, any>, contentType?: string): ConditionType {
   if (contentType === 'debuff' || contentType === 'custom_debuff') return 'debuff'
   const normalize = (value: unknown): ConditionType | undefined => {

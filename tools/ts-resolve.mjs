@@ -7,7 +7,6 @@ registerHooks({
       try {
         return next(`${specifier}.ts`, context)
       } catch {
-        /* not a TypeScript file: resolve it as written */
       }
     }
     return next(specifier, context)

@@ -41,7 +41,6 @@ export function adaptPointMongoEntry(value: unknown): {
     ...createInventoryItem(),
     properties: { ...createInventoryItem().properties, details },
   }
-  // Narrative categories have kind:null in the partner API.
   const category = text(entry.category)
     .toLowerCase()
     .replace(/[_\s]+/g, '-')

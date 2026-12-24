@@ -1,4 +1,3 @@
-/** The compendiums the module keeps in a world. `gm`: hidden from players. */
 export const PACKS = {
   mobs: { type: 'Actor', gm: true },
   npcs: { type: 'Actor', gm: true },
